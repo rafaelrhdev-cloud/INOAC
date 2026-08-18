@@ -352,7 +352,7 @@
         Buscamos personas que quieran ser parte de un equipo dedicado a la mejora continua
         y a soluciones técnicas que mueven la movilidad del futuro.
       </p>
-      <a href="#" class="btn btn-primary btn-lg">Ver vacantes activas</a>
+      <a href="#" class="btn btn-primary btn-lg" id="btnVerVacantes">Ver vacantes activas</a>
     </div>
   </section>
 
@@ -391,6 +391,182 @@
     <span>© 2026 INOAC Sistemas Exteriores. Propuesta de rediseño.</span>
   </div>
 </footer>
+
+<!-- ====== MODAL: VACANTES ACTIVAS (simulación) ====== -->
+<div class="vac-overlay" id="vacOverlay" hidden>
+  <div class="vac-modal" role="dialog" aria-modal="true" aria-labelledby="vacTitle">
+    <header class="vac-header">
+      <div>
+        <p class="eyebrow">VAC · SAN JUAN DEL RÍO, QRO.</p>
+        <h2 class="vac-title" id="vacTitle">5 vacantes activas en planta</h2>
+      </div>
+      <button class="vac-close" id="vacClose" type="button" aria-label="Cerrar vacantes">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <div class="vac-body">
+      <nav class="vac-list" id="vacList" aria-label="Lista de vacantes">
+        <button class="vac-list-item is-active" type="button" data-job="1">
+          <span class="vac-tag">VAC-01</span>
+          <span class="vac-list-name">Operador de Inyección de Plástico</span>
+          <span class="vac-list-shift">Turno rotativo</span>
+        </button>
+        <button class="vac-list-item" type="button" data-job="2">
+          <span class="vac-tag">VAC-02</span>
+          <span class="vac-list-name">Técnico de Pintura Automotriz</span>
+          <span class="vac-list-shift">Turno matutino</span>
+        </button>
+        <button class="vac-list-item" type="button" data-job="3">
+          <span class="vac-tag">VAC-03</span>
+          <span class="vac-list-name">Inspector de Control de Calidad</span>
+          <span class="vac-list-shift">Turno vespertino</span>
+        </button>
+        <button class="vac-list-item" type="button" data-job="4">
+          <span class="vac-tag">VAC-04</span>
+          <span class="vac-list-name">Operador de Ensamble</span>
+          <span class="vac-list-shift">Turno rotativo</span>
+        </button>
+        <button class="vac-list-item" type="button" data-job="5">
+          <span class="vac-tag">VAC-05</span>
+          <span class="vac-list-name">Supervisor de Producción</span>
+          <span class="vac-list-shift">Turno nocturno</span>
+        </button>
+      </nav>
+
+      <div class="vac-detail" id="vacDetail">
+
+        <article class="vac-sheet is-active" data-job="1">
+          <p class="vac-sheet-tag">VAC-01 · PRODUCCIÓN</p>
+          <h3>Operador de Inyección de Plástico</h3>
+          <ul class="vac-meta">
+            <li><span>Ubicación</span>Planta San Juan del Río, Parque Industrial</li>
+            <li><span>Turno</span>Rotativo (matutino / vespertino)</li>
+            <li><span>Escolaridad</span>Secundaria o Bachillerato trunco/concluido</li>
+            <li><span>Experiencia</span>6 meses en manufactura o proceso similar (deseable)</li>
+          </ul>
+          <h4>Funciones principales</h4>
+          <ul class="vac-bullets">
+            <li>Operar máquinas inyectoras conforme a parámetros de proceso establecidos</li>
+            <li>Inspeccionar piezas a la salida del molde e identificar defectos visibles</li>
+            <li>Registrar producción y paros de línea en el formato correspondiente</li>
+            <li>Cumplir procedimientos de seguridad y 5S en el área de trabajo</li>
+          </ul>
+          <h4>Requisitos</h4>
+          <ul class="vac-bullets">
+            <li>Disponibilidad para rotar turnos y trabajar fines de semana</li>
+            <li>Capacidad de estar de pie durante el turno completo</li>
+            <li>Actitud de mejora continua y atención al detalle</li>
+          </ul>
+          <a href="#" class="btn btn-primary vac-apply">Postularme a esta vacante</a>
+        </article>
+
+        <article class="vac-sheet" data-job="2">
+          <p class="vac-sheet-tag">VAC-02 · PINTURA</p>
+          <h3>Técnico de Pintura Automotriz</h3>
+          <ul class="vac-meta">
+            <li><span>Ubicación</span>Planta San Juan del Río, Parque Industrial</li>
+            <li><span>Turno</span>Matutino</li>
+            <li><span>Escolaridad</span>Bachillerato técnico o carrera afín</li>
+            <li><span>Experiencia</span>1 año en cabina de pintura industrial o automotriz</li>
+          </ul>
+          <h4>Funciones principales</h4>
+          <ul class="vac-bullets">
+            <li>Preparar superficie y aplicar recubrimiento según especificación de color y acabado clase A</li>
+            <li>Calibrar equipo de aspersión y verificar viscosidad de pintura</li>
+            <li>Detectar y reportar desviaciones de tono, textura o cobertura</li>
+            <li>Dar mantenimiento básico a cabina y pistolas de aplicación</li>
+          </ul>
+          <h4>Requisitos</h4>
+          <ul class="vac-bullets">
+            <li>Conocimiento de procesos de pintura industrial (deseable certificación)</li>
+            <li>Buena percepción de color y atención al detalle</li>
+            <li>Uso correcto de equipo de protección personal</li>
+          </ul>
+          <a href="#" class="btn btn-primary vac-apply">Postularme a esta vacante</a>
+        </article>
+
+        <article class="vac-sheet" data-job="3">
+          <p class="vac-sheet-tag">VAC-03 · CALIDAD</p>
+          <h3>Inspector de Control de Calidad</h3>
+          <ul class="vac-meta">
+            <li><span>Ubicación</span>Planta San Juan del Río, Parque Industrial</li>
+            <li><span>Turno</span>Vespertino</li>
+            <li><span>Escolaridad</span>Técnico en Metrología, Industrial o afín</li>
+            <li><span>Experiencia</span>1 año en control de calidad, preferente sector automotriz</li>
+          </ul>
+          <h4>Funciones principales</h4>
+          <ul class="vac-bullets">
+            <li>Realizar inspección dimensional y cosmética en piezas inyectadas y pintadas</li>
+            <li>Usar instrumentos de medición (calibrador vernier, micrómetro, gauges)</li>
+            <li>Documentar no conformidades y dar seguimiento a acciones correctivas</li>
+            <li>Validar embarques contra especificación del cliente</li>
+          </ul>
+          <h4>Requisitos</h4>
+          <ul class="vac-bullets">
+            <li>Manejo de instrumentos de metrología básica</li>
+            <li>Conocimiento de herramientas de calidad (deseable: 8D, Pareto)</li>
+            <li>Criterio analítico y comunicación clara con producción</li>
+          </ul>
+          <a href="#" class="btn btn-primary vac-apply">Postularme a esta vacante</a>
+        </article>
+
+        <article class="vac-sheet" data-job="4">
+          <p class="vac-sheet-tag">VAC-04 · ENSAMBLE</p>
+          <h3>Operador de Ensamble</h3>
+          <ul class="vac-meta">
+            <li><span>Ubicación</span>Planta San Juan del Río, Parque Industrial</li>
+            <li><span>Turno</span>Rotativo (matutino / vespertino)</li>
+            <li><span>Escolaridad</span>Secundaria concluida</li>
+            <li><span>Experiencia</span>No indispensable, se capacita en planta</li>
+          </ul>
+          <h4>Funciones principales</h4>
+          <ul class="vac-bullets">
+            <li>Integrar subcomponentes en la estación de ensamble asignada</li>
+            <li>Verificar ajuste y funcionalidad de cada pieza ensamblada</li>
+            <li>Mantener trazabilidad de lote conforme al procedimiento</li>
+            <li>Cumplir tiempos de ciclo establecidos por línea</li>
+          </ul>
+          <h4>Requisitos</h4>
+          <ul class="vac-bullets">
+            <li>Destreza manual y trabajo en equipo</li>
+            <li>Disponibilidad para rotar turnos</li>
+            <li>Disposición para capacitación continua en planta</li>
+          </ul>
+          <a href="#" class="btn btn-primary vac-apply">Postularme a esta vacante</a>
+        </article>
+
+        <article class="vac-sheet" data-job="5">
+          <p class="vac-sheet-tag">VAC-05 · PRODUCCIÓN</p>
+          <h3>Supervisor de Producción</h3>
+          <ul class="vac-meta">
+            <li><span>Ubicación</span>Planta San Juan del Río, Parque Industrial</li>
+            <li><span>Turno</span>Nocturno</li>
+            <li><span>Escolaridad</span>Ingeniería Industrial, Mecánica o afín</li>
+            <li><span>Experiencia</span>2 años supervisando línea de producción, sector automotriz</li>
+          </ul>
+          <h4>Funciones principales</h4>
+          <ul class="vac-bullets">
+            <li>Coordinar al personal operativo del turno y distribuir carga de trabajo</li>
+            <li>Dar seguimiento a indicadores de producción, calidad y seguridad</li>
+            <li>Escalar y resolver paros de línea junto con mantenimiento e ingeniería</li>
+            <li>Elaborar reporte de cierre de turno con resultados contra meta</li>
+          </ul>
+          <h4>Requisitos</h4>
+          <ul class="vac-bullets">
+            <li>Experiencia liderando equipos de piso en manufactura</li>
+            <li>Manejo de indicadores (OEE, scrap, eficiencia)</li>
+            <li>Disponibilidad para turno nocturno</li>
+          </ul>
+          <a href="#" class="btn btn-primary vac-apply">Postularme a esta vacante</a>
+        </article>
+
+      </div>
+    </div>
+
+    <p class="vac-note">* Vacantes de referencia incluidas para esta propuesta de diseño — se sustituyen por las posiciones reales de INOAC al integrar el sitio.</p>
+  </div>
+</div>
 
 <script src="script.js"></script>
 </body>

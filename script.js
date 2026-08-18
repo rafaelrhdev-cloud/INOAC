@@ -176,4 +176,105 @@
       );
     });
   }
+  /* ---------- 5. Modal de vacantes activas (simulación) ---------- */
+  var vacOverlay = document.getElementById("vacOverlay");
+  var vacModal = vacOverlay ? vacOverlay.querySelector(".vac-modal") : null;
+  var vacOpenBtn = document.getElementById("btnVerVacantes");
+  var vacCloseBtn = document.getElementById("vacClose");
+  var vacListItems = document.querySelectorAll(".vac-list-item");
+  var vacSheets = document.querySelectorAll(".vac-sheet");
+  var lastFocusedEl = null;
+
+  function openVacantes(e) {
+    if (e) e.preventDefault();
+    if (!vacOverlay) return;
+    lastFocusedEl = document.activeElement;
+    vacOverlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(function () {
+      vacOverlay.classList.add("is-open");
+    });
+    if (vacCloseBtn) vacCloseBtn.focus();
+    document.addEventListener("keydown", onVacKeydown);
+  }
+
+  function closeVacantes() {
+    if (!vacOverlay) return;
+    vacOverlay.classList.remove("is-open");
+    document.body.style.overflow = "";
+    document.removeEventListener("keydown", onVacKeydown);
+    window.setTimeout(function () {
+      vacOverlay.hidden = true;
+    }, 220);
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+  }
+
+  function onVacKeydown(e) {
+    if (e.key === "Escape") {
+      closeVacantes();
+      return;
+    }
+    // trampa de foco básica dentro del modal
+    if (e.key === "Tab" && vacModal) {
+      var focusable = vacModal.querySelectorAll(
+        'button, a[href], [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  function selectJob(jobId) {
+    vacListItems.forEach(function (item) {
+      item.classList.toggle("is-active", item.getAttribute("data-job") === jobId);
+    });
+    vacSheets.forEach(function (sheet) {
+      sheet.classList.toggle("is-active", sheet.getAttribute("data-job") === jobId);
+    });
+    var detail = document.getElementById("vacDetail");
+    if (detail) detail.scrollTop = 0;
+  }
+
+  if (vacOpenBtn) vacOpenBtn.addEventListener("click", openVacantes);
+  if (vacCloseBtn) vacCloseBtn.addEventListener("click", closeVacantes);
+
+  if (vacOverlay) {
+    vacOverlay.addEventListener("click", function (e) {
+      if (e.target === vacOverlay) closeVacantes();
+    });
+  }
+
+  vacListItems.forEach(function (item) {
+    item.addEventListener("click", function () {
+      selectJob(item.getAttribute("data-job"));
+    });
+  });
+
+  document.querySelectorAll(".vac-apply").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      var sheet = link.closest(".vac-sheet");
+      var jobName = sheet ? sheet.querySelector("h3").textContent : "esta vacante";
+      link.textContent = "Postulación enviada ✓";
+      link.style.pointerEvents = "none";
+      link.style.opacity = ".7";
+      window.setTimeout(function () {
+        alert(
+          "Esto es una simulación de la propuesta de diseño.\n\nEn el sitio real, este botón enviaría tu postulación a \u201c" +
+            jobName +
+            "\u201d al equipo de Recursos Humanos de INOAC."
+        );
+      }, 250);
+    });
+  });
 })();
